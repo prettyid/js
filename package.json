@@ -1,0 +1,17 @@
+{
+  "name": "prettyid",
+  "version": "0.1.0",
+  "description": "Pretty cool IDs for your APIs",
+  "author": "Alexander Pushkov <alexander@notpushk.in>",
+  "license": "Apache-2.0",
+  "repository": "https://codeberg.org/prettyid/js.git",
+  "module": "lib/index.ts",
+  "type": "module",
+  "peerDependencies": {
+    "typescript": "^5.0.0"
+  },
+  "dependencies": {
+    "@scure/base": "^1.1.7",
+    "uuidv7": "^1.0.1"
+  }
+}
