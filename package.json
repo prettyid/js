@@ -13,5 +13,13 @@
   "dependencies": {
     "@scure/base": "^1.1.7",
     "uuidv7": "^1.0.1"
+  },
+  "devDependencies": {
+    "drizzle-orm": "^0.45.2"
+  },
+  "peerDependenciesMeta": {
+    "drizzle-orm": {
+      "optional": true
+    }
   }
 }
