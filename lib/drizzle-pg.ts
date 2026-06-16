@@ -1,7 +1,7 @@
 import { customType } from "drizzle-orm/pg-core";
 import { PrettyId } from ".";
 
-export const prettyId = <P extends string>(prefix: P) =>
+export const prettyId = <P extends string>(name: string, prefix: P) =>
   customType<{
     data: PrettyId<P>;
     driverData: string;
@@ -9,6 +9,10 @@ export const prettyId = <P extends string>(prefix: P) =>
     default: true;
   }>({
     dataType: () => "uuid",
-    toDriver: (value) => value.toUuidString(),
+    toDriver: (value) =>
+      (typeof value === "string"
+        ? PrettyId.parse(value)
+        : value
+      ).toUuidString(),
     fromDriver: (value) => PrettyId.fromUuid(prefix, value),
-  });
+  })(name);
