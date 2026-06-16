@@ -1,5 +1,6 @@
 import { UUID, uuidv7obj } from "uuidv7";
 import { base32crockford } from "@scure/base";
+import type { InspectContext } from "node:util";
 
 export class PrettyId<P extends string> {
   private constructor(
@@ -56,12 +57,23 @@ export class PrettyId<P extends string> {
     return this.toString();
   }
 
-  equals(other: PrettyId<string>): boolean {
+  [Symbol.for("nodejs.util.inspect.custom")](
+    depth: number,
+    { stylize }: InspectContext,
+  ) {
+    return `PrettyId { ${stylize(JSON.stringify(this), "string")} }`;
+  }
+
+  equals(other: string | PrettyId<string>): boolean {
+    if (typeof other === "string") other = PrettyId.parse(other);
     if (this.prefix !== other.prefix) return false;
     return this.compareTo(other as PrettyId<P>) === 0;
   }
 
   compareTo(other: PrettyId<P>): -1 | 0 | 1 {
+    if (this.prefix < other.prefix) return -1;
+    if (this.prefix > other.prefix) return 1;
+
     for (let i = 0; i < 16; i++) {
       const diff = this.bytes[i] - other.bytes[i];
       if (diff !== 0) {
